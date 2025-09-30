@@ -31,7 +31,6 @@ public class Contact {
 
     public void setNom(String nom) {this.nom = nom;}
     public void setPrenom(String prenom) {this.prenom = prenom;}
-    public void setTelephone(String telephone) {this.telephone = telephone;}
     public void setAdresse(String adresse) {this.adresse = adresse;}
     public void setCodePostal(String codePostal) {this.codePostal = codePostal;}
     public void setEmail(String email) {this.email = email;}
@@ -40,7 +39,7 @@ public class Contact {
     public void setImage(String image) {this.image = image;}
 
     @Override
-    public String to_string(){
+    public String toString(){
         return id + ";" + nom + ";" + prenom + ";" + telephone + ";" + adresse + ";" + codePostal +
                 ";" + email + ";" + metier + ";" + situation + ";" + image;
     }
