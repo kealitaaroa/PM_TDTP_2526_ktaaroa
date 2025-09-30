@@ -39,4 +39,10 @@ public class Contact {
     public void setSituation(String situation) {this.situation = situation;}
     public void setImage(String image) {this.image = image;}
 
+    @Override
+    public String to_string(){
+        return id + ";" + nom + ";" + prenom + ";" + telephone + ";" + adresse + ";" + codePostal +
+                ";" + email + ";" + metier + ";" + situation + ";" + image;
+    }
+
 }
