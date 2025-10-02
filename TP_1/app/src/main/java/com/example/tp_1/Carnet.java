@@ -43,5 +43,21 @@ public class Carnet {
         return contacts.get(index);
     }
 
+    public void modifier(Contact nouveau){
+        if(!contacts.isEmpty()){
+            contacts.set(index,nouveau);
+        }
+    }
 
+    public void suivant(){
+        if(index < contacts.size()-1){
+            index++;
+        }
+    }
+
+    public void precedent(){
+        if(index > 0){
+            index--;
+        }
+    }
 }
