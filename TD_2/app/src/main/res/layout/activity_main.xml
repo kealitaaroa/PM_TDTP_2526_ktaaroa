@@ -2,18 +2,232 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#EDE9E9"
+    android:backgroundTint="#FDFAFA"
     tools:context=".MainActivity">
 
+    <!-- Zone d'affichage -->
     <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Hello World!"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:id="@+id/textView"
+        android:layout_width="0dp"
+        android:layout_height="100dp"
+        android:background="#EEEEEE"
+        android:gravity="bottom|end"
+        android:padding="10dp"
+        android:textSize="24sp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Ligne 1 : AC / * - -->
+    <Button
+        android:id="@+id/AC"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="AC"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/div"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/textView"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/div"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="/"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/multip"
+        app:layout_constraintStart_toEndOf="@id/AC"
+        app:layout_constraintTop_toBottomOf="@id/textView"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/multip"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="*"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/soustraction"
+        app:layout_constraintStart_toEndOf="@id/div"
+        app:layout_constraintTop_toBottomOf="@id/textView"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/soustraction"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="-"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/multip"
+        app:layout_constraintTop_toBottomOf="@id/textView"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <!-- Ligne 2 : 7 8 9 + -->
+    <Button
+        android:id="@+id/sept"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="7"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/huit"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/AC"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/huit"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="8"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/neuf"
+        app:layout_constraintStart_toEndOf="@id/sept"
+        app:layout_constraintTop_toBottomOf="@id/div"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/neuf"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="9"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/addition"
+        app:layout_constraintStart_toEndOf="@id/huit"
+        app:layout_constraintTop_toBottomOf="@id/multip"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/addition"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="+"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/neuf"
+        app:layout_constraintTop_toBottomOf="@id/soustraction"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <!-- Ligne 3 : 4 5 6 = -->
+    <Button
+        android:id="@+id/quatre"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="4"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/cinq"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/sept"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/cinq"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="5"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/six"
+        app:layout_constraintStart_toEndOf="@id/quatre"
+        app:layout_constraintTop_toBottomOf="@id/huit"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/six"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="6"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/egale"
+        app:layout_constraintStart_toEndOf="@id/cinq"
+        app:layout_constraintTop_toBottomOf="@id/neuf"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/egale"
+        android:layout_width="0dp"
+        android:layout_height="160dp"
+        android:backgroundTint="#555555"
+        android:text="="
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/six"
+        app:layout_constraintTop_toBottomOf="@id/addition"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <!-- Ligne 4 : 1 2 3 (= continue ici) -->
+    <Button
+        android:id="@+id/un"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="1"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/deux"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/quatre"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/deux"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="2"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/trois"
+        app:layout_constraintStart_toEndOf="@id/un"
+        app:layout_constraintTop_toBottomOf="@id/cinq"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/trois"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="3"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/egale"
+        app:layout_constraintStart_toEndOf="@id/deux"
+        app:layout_constraintTop_toBottomOf="@id/six"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <!-- Ligne 5 : 0 , -->
+    <Button
+        android:id="@+id/zero"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text="0"
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/virgule"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/un"
+        app:layout_constraintWidth_percent="0.25" />
+
+    <Button
+        android:id="@+id/virgule"
+        android:layout_width="0dp"
+        android:layout_height="80dp"
+        android:backgroundTint="#555555"
+        android:text=","
+        android:textAppearance="@style/TextAppearance.AppCompat.Large"
+        app:layout_constraintEnd_toStartOf="@id/egale"
+        app:layout_constraintStart_toEndOf="@id/zero"
+        app:layout_constraintTop_toBottomOf="@id/deux"
+        app:layout_constraintWidth_percent="0.25" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
