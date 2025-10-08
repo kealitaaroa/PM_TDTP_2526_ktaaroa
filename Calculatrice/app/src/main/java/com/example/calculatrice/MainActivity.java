@@ -41,6 +41,7 @@ public class MainActivity extends AppCompatActivity{
             findViewById(id).setOnClickListener(chiffreListener);
         }
 
+        //bouton virgule
         findViewById(R.id.virgule).setOnClickListener(v -> {
             if (!textCourant.contains(".")) {
                 if (textCourant.isEmpty()) textCourant = "0";
@@ -49,12 +50,16 @@ public class MainActivity extends AppCompatActivity{
             }
         });
 
+        //operateur
         findViewById(R.id.addition).setOnClickListener(v -> setOperator("+"));
         findViewById(R.id.soustraction).setOnClickListener(v -> setOperator("-"));
         findViewById(R.id.multip).setOnClickListener(v -> setOperator("*"));
         findViewById(R.id.div).setOnClickListener(v -> setOperator("/"));
 
+        //bouton egale
         findViewById(R.id.egale).setOnClickListener(v -> calculate());
+
+        //bouton AC
     }
 
     private void setOperator(String op) {
