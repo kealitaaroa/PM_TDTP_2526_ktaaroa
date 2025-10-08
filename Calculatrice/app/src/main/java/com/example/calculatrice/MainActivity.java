@@ -60,6 +60,12 @@ public class MainActivity extends AppCompatActivity{
         findViewById(R.id.egale).setOnClickListener(v -> calculate());
 
         //bouton AC
+        findViewById(R.id.AC).setOnClickListener(v -> {
+            textCourant = "";
+            nb = 0;
+            operation = "";
+            textView.setText("");
+        });
     }
 
     private void setOperator(String op) {
