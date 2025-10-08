@@ -54,12 +54,44 @@ public class MainActivity extends AppCompatActivity{
         findViewById(R.id.multip).setOnClickListener(v -> setOperator("*"));
         findViewById(R.id.div).setOnClickListener(v -> setOperator("/"));
 
+        findViewById(R.id.egale).setOnClickListener(v -> calculate());
     }
 
     private void setOperator(String op) {
         if (!textCourant.isEmpty()) {
             nb = Double.parseDouble(textCourant);
             operation = op;
+            newOp = true;
+        }
+    }
+
+    private void calculate() {
+        if (!operation.isEmpty() && !textCourant.isEmpty()) {
+            double secondNumber = Double.parseDouble(textCourant);
+            double result = 0;
+
+            switch (operation) {
+                case "+": result = nb + secondNumber; break;
+                case "-": result = nb - secondNumber; break;
+                case "*": result = nb * secondNumber; break;
+                case "/":
+                    if (secondNumber != 0)
+                        result = nb / secondNumber;
+                    else {
+                        textView.setText("Erreur");
+                        return;
+                    }
+                    break;
+            }
+
+            // Afficher le résultat proprement (éviter .0 inutile)
+            if (result == (long) result)
+                textView.setText(String.valueOf((long) result));
+            else
+                textView.setText(String.valueOf(result));
+
+            textCourant = String.valueOf(result);
+            operation = "";
             newOp = true;
         }
     }
