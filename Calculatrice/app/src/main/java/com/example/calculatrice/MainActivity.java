@@ -49,7 +49,18 @@ public class MainActivity extends AppCompatActivity{
             }
         });
 
-        
+        findViewById(R.id.addition).setOnClickListener(v -> setOperator("+"));
+        findViewById(R.id.soustraction).setOnClickListener(v -> setOperator("-"));
+        findViewById(R.id.multip).setOnClickListener(v -> setOperator("*"));
+        findViewById(R.id.div).setOnClickListener(v -> setOperator("/"));
 
+    }
+
+    private void setOperator(String op) {
+        if (!textCourant.isEmpty()) {
+            nb = Double.parseDouble(textCourant);
+            operation = op;
+            newOp = true;
+        }
     }
 }
