@@ -20,6 +20,27 @@ public class MainActivity extends AppCompatActivity{
 
         textView = findViewById(R.id.textView);
 
+        //bouton chiffre
+        int[] chiffreIDs = {
+                R.id.zero, R.id.un, R.id.deux, R.id.trois,
+                R.id.quatre, R.id.cinq, R.id.six,
+                R.id.sept, R.id.huit, R.id.neuf
+        };
+
+        View.OnClickListener chiffreListener = v -> {
+            Button b = (Button) v;
+            if (newOp) {
+                textCourant = "";
+                newOp = false;
+            }
+            textCourant += b.getText().toString();
+            textView.setText(textCourant);
+        };
+
+        for (int id : chiffreIDs) {
+            findViewById(id).setOnClickListener(chiffreListener);
+        }
+
 
     }
 }
