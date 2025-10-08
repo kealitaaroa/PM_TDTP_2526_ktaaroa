@@ -8,9 +8,18 @@ import android.widget.TextView;
 
 public class MainActivity extends AppCompatActivity{
     private TextView textView;
-    private String text = "";
-    private Double nb = 0;
+    private String textCourant = "";
+    private double nb =  0;
     private String operation ="";
     private boolean newOp = true;
 
+    @Override
+    public void onCreate(Bundle savedInstanceState){
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        
+
+
+    }
 }
