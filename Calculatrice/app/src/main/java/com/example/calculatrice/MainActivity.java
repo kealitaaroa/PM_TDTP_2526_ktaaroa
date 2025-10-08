@@ -41,6 +41,15 @@ public class MainActivity extends AppCompatActivity{
             findViewById(id).setOnClickListener(chiffreListener);
         }
 
+        findViewById(R.id.virgule).setOnClickListener(v -> {
+            if (!textCourant.contains(".")) {
+                if (textCourant.isEmpty()) textCourant = "0";
+                textCourant += ".";
+                textView.setText(textCourant);
+            }
+        });
+
+        
 
     }
 }
