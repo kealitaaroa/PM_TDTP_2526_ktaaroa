@@ -2,10 +2,11 @@ package com.example.tp_2;
 
 public class Contact {
     private int id;
-    private String nom, prenom, telephone, adresse, codePostal, email, metier, situation, image;
+    private String nom, prenom, telephone, adresse, codePostal, email, metier, situation;
+    private int imageId;
 
     public Contact(int id, String nom, String prenom, String telephone, String adresse,
-                   String codePostal, String email, String metier, String situation, String image){
+                   String codePostal, String email, String metier, String situation, int imageId){
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
@@ -15,7 +16,7 @@ public class Contact {
         this.email = email;
         this.metier = metier;
         this.situation = situation;
-        this.image = image;
+        this.imageId = imageId;
     }
 
     public int getId() {return id;}
@@ -27,7 +28,7 @@ public class Contact {
     public String getEmail() {return email;}
     public String getMetier() {return metier;}
     public String getSituation() {return situation;}
-    public String getImage() {return image;}
+    public int getImage() {return imageId;}
 
     public void setNom(String nom) {this.nom = nom;}
     public void setPrenom(String prenom) {this.prenom = prenom;}
@@ -36,12 +37,12 @@ public class Contact {
     public void setEmail(String email) {this.email = email;}
     public void setMetier(String metier) {this.metier = metier;}
     public void setSituation(String situation) {this.situation = situation;}
-    public void setImage(String image) {this.image = image;}
+    public void setImage(int image) {this.imageId = image;}
 
     @Override
     public String toString(){
         return id + ";" + nom + ";" + prenom + ";" + telephone + ";" + adresse + ";" + codePostal +
-                ";" + email + ";" + metier + ";" + situation + ";" + image;
+                ";" + email + ";" + metier + ";" + situation + ";" + imageId;
     }
 
 }
