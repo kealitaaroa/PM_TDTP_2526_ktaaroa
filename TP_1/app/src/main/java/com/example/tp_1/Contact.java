@@ -2,10 +2,11 @@ package com.example.tp_1;
 
 public class Contact {
     private int id;
-    private String nom, prenom, telephone, adresse, codePostal, email, metier, situation, image;
+    private String nom, prenom, telephone, adresse, codePostal, email, metier, situation;
+    private int image;
 
     public Contact(int id, String nom, String prenom, String telephone, String adresse,
-                   String codePostal, String email, String metier, String situation, String image){
+                   String codePostal, String email, String metier, String situation, int image){
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
@@ -27,16 +28,17 @@ public class Contact {
     public String getEmail() {return email;}
     public String getMetier() {return metier;}
     public String getSituation() {return situation;}
-    public String getImage() {return image;}
+    public int getImage() {return image;}
 
     public void setNom(String nom) {this.nom = nom;}
     public void setPrenom(String prenom) {this.prenom = prenom;}
+    public void setTelephone(String telephone){this.telephone = telephone;}
     public void setAdresse(String adresse) {this.adresse = adresse;}
     public void setCodePostal(String codePostal) {this.codePostal = codePostal;}
     public void setEmail(String email) {this.email = email;}
     public void setMetier(String metier) {this.metier = metier;}
     public void setSituation(String situation) {this.situation = situation;}
-    public void setImage(String image) {this.image = image;}
+    public void setImage(int image) {this.image = image;}
 
     @Override
     public String toString(){
