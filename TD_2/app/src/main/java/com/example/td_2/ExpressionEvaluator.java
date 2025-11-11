@@ -89,7 +89,7 @@ public class ExpressionEvaluator {
             }
             return parseNumber();
         }
-        
+
         double parseNumber() {
             int start = i;
             boolean sawDigit = false;
