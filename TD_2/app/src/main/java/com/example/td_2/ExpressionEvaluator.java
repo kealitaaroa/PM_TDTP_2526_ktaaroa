@@ -51,6 +51,15 @@ public class ExpressionEvaluator {
             return v;
         }
 
+        double parsePower(){
+            double base = parseUnary();
+            if(maybe('^')){
+                double expo = parsePower();
+                base = pow(base,expo);
+            }
+            return base;
+        }
+
 
         double parsePrimary() {
             if (maybe('(')) {
