@@ -60,6 +60,26 @@ public class ExpressionEvaluator {
             return base;
         }
 
+        double parseUnary() {
+            if (maybe('+')) return parseUnary();
+            if (maybe('-')) return -parseUnary();
+
+            if (startsWithIgnoreCase("sqrt")) {
+                i += 4;
+                expect('(');
+                double v = parseExpression();
+                expect(')');
+                return sqrt(v);
+            }
+            if (maybe('√')) {
+                expect('(');
+                double v = parseExpression();
+                expect(')');
+                return sqrt(v);
+            }
+
+            return parsePrimary();
+        }
 
         double parsePrimary() {
             if (maybe('(')) {
