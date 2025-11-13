@@ -49,6 +49,10 @@ public class HistoryAdapter extends ListAdapter <HistoryItem, HistoryAdapter.Vie
                 .inflate(android.R.layout.simple_list_item_2, parent, false);
         return new ViewHolder(view);
     }
+
+    @Override
+    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+        HistoryItem item = getItem(position);
         holder.expressionView.setText(item.expression);
         holder.resultView.setText(item.result);
     }
