@@ -12,6 +12,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.Objects;
 
-public class HistoryAdapter {
+public class HistoryAdapter extends ListAdapter <HistoryItem, HistoryAdapter.ViewHolder> {
 
+    public HistoryAdapter(){
+        super(DIFF_CALLBACK);
+    }
+
+        holder.expressionView.setText(item.expression);
+        holder.resultView.setText(item.result);
+    }
 }
