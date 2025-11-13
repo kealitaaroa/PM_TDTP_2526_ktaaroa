@@ -13,4 +13,9 @@ public class CalculatorState {
         this.result = result;
         this.history = history;
     }
+
+    public static CalculatorState empty(){
+        return new CalculatorState("","",new ArrayList<>());
+    }
+
 }
