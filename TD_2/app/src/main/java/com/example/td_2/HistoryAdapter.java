@@ -30,6 +30,18 @@ public class HistoryAdapter extends ListAdapter <HistoryItem, HistoryAdapter.Vie
                     && Objects.equals(oldItem.result, newItem.result);
         }
     };
+
+    static class ViewHolder extends RecyclerView.ViewHolder {
+        TextView expressionView;
+        TextView resultView;
+
+        ViewHolder(View itemView) {
+            super(itemView);
+            expressionView = itemView.findViewById(android.R.id.text1);
+            resultView = itemView.findViewById(android.R.id.text2);
+        }
+    }
+
         holder.expressionView.setText(item.expression);
         holder.resultView.setText(item.result);
     }
