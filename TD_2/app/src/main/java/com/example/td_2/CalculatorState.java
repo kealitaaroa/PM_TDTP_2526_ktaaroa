@@ -18,4 +18,15 @@ public class CalculatorState {
         return new CalculatorState("","",new ArrayList<>());
     }
 
+    public CalculatorState withDisplay(String d){
+        return new CalculatorState(d, this.result, this.history);
+    }
+
+    public CalculatorState withResult(String r){
+        return new CalculatorState(this.display, r, this.history);
+    }
+
+    public CalculatorState withHistory(List<HistoryItem> h){
+        return new CalculatorState(this.display, this.result, h);
+    }
 }
