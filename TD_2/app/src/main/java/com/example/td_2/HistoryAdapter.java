@@ -18,6 +18,18 @@ public class HistoryAdapter extends ListAdapter <HistoryItem, HistoryAdapter.Vie
         super(DIFF_CALLBACK);
     }
 
+    private static final DiffUtil.ItemCallback<HistoryItem> DIFF_CALLBACK = new DiffUtil.ItemCallback<HistoryItem>() {
+        @Override
+        public boolean areItemsTheSame(@NonNull HistoryItem oldItem, @NonNull HistoryItem newItem) {
+            return oldItem == newItem;
+        }
+
+        @Override
+        public boolean areContentsTheSame(@NonNull HistoryItem oldItem, @NonNull HistoryItem newItem) {
+            return Objects.equals(oldItem.expression, newItem.expression)
+                    && Objects.equals(oldItem.result, newItem.result);
+        }
+    };
         holder.expressionView.setText(item.expression);
         holder.resultView.setText(item.result);
     }
