@@ -6,9 +6,11 @@ import java.util.List;
 public class CalculatorState {
     public final String display;
     public final String result;
+    public final List<HistoryItem> history;
 
-    public CalculatorState(String display, String result){
+    public CalculatorState(String display, String result, List<HistoryItem> history){
         this.display = display;
         this.result = result;
+        this.history = history;
     }
 }
