@@ -107,3 +107,14 @@ public class CalculatorViewModel extends AndroidViewModel {
         set(new CalculatorState(display, st.result, st.history));
     }
 
+    public void onSqrt() {
+        CalculatorState st = current();
+        String display = st.display;
+        if (lastWasEquals) {
+            display = "";
+            lastWasEquals = false;
+        }
+        display = display + "sqrt(";
+        set(new CalculatorState(display, st.result, st.history));
+    }
+    
