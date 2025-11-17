@@ -19,14 +19,28 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        
+        vm = new ViewModelProvider(this).get(CalculatorViewModel.class);
 
         
         textView = findViewById(R.id.textView);
 
         }
 
+        
+        vm.getState().observe(this, st -> {
+            
+            if (st.display.isEmpty() && !st.result.isEmpty()) {
+                textView.setText(st.result);
+            } else {
+                textView.setText(st.display);
             }
 
+            if (rvHistory != null) {
+                historyAdapter.submitList(st.history);
+                if (!st.history.isEmpty()) {
+                    rvHistory.scrollToPosition(st.history.size() - 1);
+                }
             }
 
     }
