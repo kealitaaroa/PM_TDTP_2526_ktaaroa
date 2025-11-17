@@ -152,3 +152,12 @@ public class CalculatorViewModel extends AndroidViewModel {
         return i + 1;
     }
 
+    public void onBackspace() {
+        CalculatorState st = current();
+        String display = st.display;
+        if (!display.isEmpty()) {
+            display = display.substring(0, display.length() - 1);
+            set(new CalculatorState(display, st.result, st.history));
+        }
+    }
+
