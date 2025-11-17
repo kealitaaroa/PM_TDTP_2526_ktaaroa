@@ -1,0 +1,46 @@
+package com.example.td_2;
+
+import android.app.Application;
+
+import androidx.annotation.NonNull;
+import androidx.lifecycle.AndroidViewModel;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CalculatorViewModel extends AndroidViewModel {
+
+    private final MutableLiveData<CalculatorState> state =
+            new MutableLiveData<>(CalculatorState.empty());
+
+    public LiveData<CalculatorState> getState() {
+        return state;
+    }
+
+    private final File historyFile;
+
+    
+    private boolean lastWasEquals = false;
+
+    public CalculatorViewModel(@NonNull Application app) {
+        super(app);
+        historyFile = new File(app.getFilesDir(), "history.txt");
+        loadHistoryFromFile();
+    }
+
+    private CalculatorState current() {
+        CalculatorState st = state.getValue();
+        return st != null ? st : CalculatorState.empty();
+    }
+
+    private void set(CalculatorState st) {
+        state.setValue(st);
+    }
+    
