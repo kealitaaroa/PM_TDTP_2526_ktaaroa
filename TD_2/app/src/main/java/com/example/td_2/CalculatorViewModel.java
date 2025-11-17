@@ -161,3 +161,12 @@ public class CalculatorViewModel extends AndroidViewModel {
         }
     }
 
+    public void onClearAll() {
+        
+        if (historyFile.exists()) {
+            historyFile.delete();
+        }
+        lastWasEquals = false;
+        set(CalculatorState.empty());
+    }
+    
