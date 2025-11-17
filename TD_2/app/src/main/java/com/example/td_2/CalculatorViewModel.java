@@ -47,6 +47,9 @@ public class CalculatorViewModel extends AndroidViewModel {
     public void onDigit(char d) {
         CalculatorState st = current();
         String display = st.display;
+        if (lastWasEquals) {
+            display = "";
+            lastWasEquals = false;
         }
 
         display = display + d;
@@ -56,6 +59,9 @@ public class CalculatorViewModel extends AndroidViewModel {
     public void onDot() {
         CalculatorState st = current();
         String display = st.display;
+        if (lastWasEquals) {
+            display = "";
+            lastWasEquals = false;
         }
         if (hasDotInCurrentNumber(display)) {
             return;
@@ -76,6 +82,9 @@ public class CalculatorViewModel extends AndroidViewModel {
 
         if (display.isEmpty()) {
             return;
+        }
+        if (lastWasEquals) {
+            lastWasEquals = false;
         }
         if (!display.isEmpty() && isOperator(display.charAt(display.length() - 1))) {
             display = display.substring(0, display.length() - 1);
