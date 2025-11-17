@@ -219,3 +219,11 @@ public class CalculatorViewModel extends AndroidViewModel {
         return lastNumber.contains(".");
     }
 
+    private void saveToFile(HistoryItem it) {
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(historyFile, true))) {
+            bw.write(it.expression + " " + it.result);
+            bw.newLine();
+        } catch (Exception ignored) {
+        }
+    }
+
