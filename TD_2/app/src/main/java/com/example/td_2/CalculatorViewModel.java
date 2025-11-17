@@ -227,3 +227,25 @@ public class CalculatorViewModel extends AndroidViewModel {
         }
     }
 
+    private void loadHistoryFromFile() {
+        if (!historyFile.exists()) {
+            return;
+        }
+        List<HistoryItem> list = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(historyFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                int idx = line.lastIndexOf(' ');
+                if (idx > 0) {
+                    String expr = line.substring(0, idx);
+                    String res = line.substring(idx + 1);
+                    list.add(new HistoryItem(expr, res));
+                }
+            }
+        } catch (Exception ignored) {
+        }
+
+        CalculatorState st = current();
+        set(new CalculatorState(st.display, st.result, list));
+    }
+}
