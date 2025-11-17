@@ -24,7 +24,13 @@ public class MainActivity extends AppCompatActivity {
 
         
         textView = findViewById(R.id.textView);
+        RecyclerView rvHistory = findViewById(R.id.rvHistory); 
 
+        
+        historyAdapter = new HistoryAdapter();
+        if (rvHistory != null) { 
+            rvHistory.setLayoutManager(new LinearLayoutManager(this));
+            rvHistory.setAdapter(historyAdapter);
         }
 
         
