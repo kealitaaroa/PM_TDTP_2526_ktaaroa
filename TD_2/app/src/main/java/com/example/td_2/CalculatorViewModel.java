@@ -87,3 +87,23 @@ public class CalculatorViewModel extends AndroidViewModel {
     private boolean isOperator(char c) {
         return c == '+' || c == '-' || c == '*' || c == '/' || c == '^';
     }
+
+    public void onLeftParen() {
+        CalculatorState st = current();
+        String display = st.display;
+        if (lastWasEquals) {
+            display = "";
+            lastWasEquals = false;
+        }
+        display = display + "(";
+        set(new CalculatorState(display, st.result, st.history));
+    }
+
+    public void onRightParen() {
+        CalculatorState st = current();
+        String display = st.display;
+        if (display.isEmpty()) return;
+        display = display + ")";
+        set(new CalculatorState(display, st.result, st.history));
+    }
+
