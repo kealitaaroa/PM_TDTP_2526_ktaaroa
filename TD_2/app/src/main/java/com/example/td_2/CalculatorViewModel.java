@@ -44,3 +44,22 @@ public class CalculatorViewModel extends AndroidViewModel {
         state.setValue(st);
     }
     
+    public void onDigit(char d) {
+        CalculatorState st = current();
+        String display = st.display;
+        }
+
+        display = display + d;
+        set(new CalculatorState(display, st.result, st.history));
+    }
+
+    public void onDot() {
+        CalculatorState st = current();
+        String display = st.display;
+        }
+        if (hasDotInCurrentNumber(display)) {
+            return;
+        }
+        display = display + ".";
+        set(new CalculatorState(display, st.result, st.history));
+    }
