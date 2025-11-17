@@ -66,4 +66,12 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.multip).setOnClickListener(v -> vm.onTimes());
         findViewById(R.id.div).setOnClickListener(v -> vm.onDivide());
         findViewById(R.id.pow).setOnClickListener(v -> vm.onPower());
+        findViewById(R.id.sqrt).setOnClickListener(v -> vm.onSqrt());
+        findViewById(R.id.parenL).setOnClickListener(v -> vm.onLeftParen());
+        findViewById(R.id.parenR).setOnClickListener(v -> vm.onRightParen());
+        findViewById(R.id.plusMinus).setOnClickListener(v -> vm.onPlusMinus());
+        findViewById(R.id.back).setOnClickListener(v -> vm.onBackspace());
+        findViewById(R.id.AC).setOnClickListener(v -> vm.onClearAll());
+        findViewById(R.id.egale).setOnClickListener(v -> vm.onEquals());
     }
+}
