@@ -63,3 +63,27 @@ public class CalculatorViewModel extends AndroidViewModel {
         display = display + ".";
         set(new CalculatorState(display, st.result, st.history));
     }
+
+    public void onPlus()     { appendOperator("+"); }
+    public void onMinus()    { appendOperator("-"); }
+    public void onTimes()    { appendOperator("*"); }
+    public void onDivide()   { appendOperator("/"); }
+    public void onPower()    { appendOperator("^"); }
+
+    private void appendOperator(String op) {
+        CalculatorState st = current();
+        String display = st.display;
+
+        if (display.isEmpty()) {
+            return;
+        }
+        if (!display.isEmpty() && isOperator(display.charAt(display.length() - 1))) {
+            display = display.substring(0, display.length() - 1);
+        }
+        display = display + op;
+        set(new CalculatorState(display, st.result, st.history));
+    }
+
+    private boolean isOperator(char c) {
+        return c == '+' || c == '-' || c == '*' || c == '/' || c == '^';
+    }
