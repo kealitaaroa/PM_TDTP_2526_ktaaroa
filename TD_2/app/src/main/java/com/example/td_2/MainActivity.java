@@ -48,5 +48,16 @@ public class MainActivity extends AppCompatActivity {
                     rvHistory.scrollToPosition(st.history.size() - 1);
                 }
             }
+        });
 
+        findViewById(R.id.zero).setOnClickListener(v -> vm.onDigit('0'));
+        findViewById(R.id.un).setOnClickListener(v -> vm.onDigit('1'));
+        findViewById(R.id.deux).setOnClickListener(v -> vm.onDigit('2'));
+        findViewById(R.id.trois).setOnClickListener(v -> vm.onDigit('3'));
+        findViewById(R.id.quatre).setOnClickListener(v -> vm.onDigit('4'));
+        findViewById(R.id.cinq).setOnClickListener(v -> vm.onDigit('5'));
+        findViewById(R.id.six).setOnClickListener(v -> vm.onDigit('6'));
+        findViewById(R.id.sept).setOnClickListener(v -> vm.onDigit('7'));
+        findViewById(R.id.huit).setOnClickListener(v -> vm.onDigit('8'));
+        findViewById(R.id.neuf).setOnClickListener(v -> vm.onDigit('9'));
     }
