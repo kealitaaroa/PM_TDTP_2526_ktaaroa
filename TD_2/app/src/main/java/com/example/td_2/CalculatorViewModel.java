@@ -118,3 +118,37 @@ public class CalculatorViewModel extends AndroidViewModel {
         set(new CalculatorState(display, st.result, st.history));
     }
     
+    public void onPlusMinus() {
+        CalculatorState st = current();
+        String display = st.display;
+        if (display.isEmpty()) {
+            display = "-";
+            set(new CalculatorState(display, st.result, st.history));
+            return;
+        }
+        int start = lastNumberStart(display);
+        String before = display.substring(0, start);
+        String number = display.substring(start);
+        if (number.startsWith("-")) {
+            number = number.substring(1);
+        } else {
+            number = "-" + number;
+        }
+        display = before + number;
+        set(new CalculatorState(display, st.result, st.history));
+    }
+
+    private int lastNumberStart(String s) {
+        int i = s.length() - 1;
+        while (i >= 0) {
+            char c = s.charAt(i);
+            boolean isSign = (c == '-') &&
+                    (i == 0 || isOperator(s.charAt(i - 1)) || s.charAt(i - 1) == '(');
+            if (!(Character.isDigit(c) || c == '.' || isSign)) {
+                break;
+            }
+            i--;
+        }
+        return i + 1;
+    }
+
