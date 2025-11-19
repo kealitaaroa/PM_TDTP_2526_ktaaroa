@@ -136,6 +136,83 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+    
+    private void openCamera() {
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA_PERMISSION);
+            return;
+        }
+
+        Intent takePictureIntent = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+        if (takePictureIntent.resolveActivity(getPackageManager()) != null) {
+            startActivityForResult(takePictureIntent, REQ_IMAGE_CAPTURE);
+        } else {
+            Toast.makeText(this, "Aucune application caméra trouvée", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode,
+                                           @NonNull String[] permissions,
+                                           @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_CAMERA_PERMISSION) {
+            if (grantResults.length > 0
+                    && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                openCamera();
+            } else {
+                Toast.makeText(this, "Permission caméra refusée", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == REQ_IMAGE_CAPTURE && resultCode == RESULT_OK && data != null) {
+            Bundle extras = data.getExtras();
+            Bitmap imageBitmap = (Bitmap) (extras != null ? extras.get("data") : null);
+            if (imageBitmap != null) {
+                savePhotoForCurrentContact(imageBitmap);
+            }
+        }
+    }
+
+    private void savePhotoForCurrentContact(Bitmap bitmap) {
+        Contact c = addressBook.getCurrent();
+        if (c == null) return;
+
+        String fileName = "contact_" + c.getId() + ".png";
+
+        try {
+            FileOutputStream fos = openFileOutput(fileName, MODE_PRIVATE);
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, fos);
+            fos.close();
+
+                        c.setPhotoPath(fileName);
+            dbHelper.updateContact(c);
+
+            imageAvatar.setImageBitmap(bitmap);
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Erreur en sauvegardant la photo", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private Bitmap loadPhoto(String fileName) {
+        if (fileName == null || fileName.isEmpty()) return null;
+        try {
+            FileInputStream fis = openFileInput(fileName);
+            Bitmap b = BitmapFactory.decodeStream(fis);
+            fis.close();
+            return b;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    
         String path = c.getPhotoPath();
 
         if (path != null && path.startsWith("icon:")) {
