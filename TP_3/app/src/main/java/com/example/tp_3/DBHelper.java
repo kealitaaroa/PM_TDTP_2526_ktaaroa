@@ -106,3 +106,19 @@ public class DBHelper extends SQLiteOpenHelper {
         return list;
     }
 
+    public void insertSampleContacts() {
+        if (!getAllContacts().isEmpty()) return;
+
+        insertContact(new Contact(0, "Durand", "Paul", "0600000001",
+                "10 rue des Fleurs", "75001", "paul.durand@example.com",
+                "Ingénieur", "Célibataire", null));
+
+        insertContact(new Contact(0, "Martin", "Julie", "0600000002",
+                "5 avenue de la Plage", "64000", "julie.martin@example.com",
+                "Professeure", "Mariée", null));
+
+        insertContact(new Contact(0, "Tahiti", "Mana", "870000000",
+                "Papeete", "98714", "mana.tahiti@example.com",
+                "Étudiant", "En couple", null));
+    }
+}
