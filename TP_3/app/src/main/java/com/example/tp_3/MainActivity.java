@@ -93,6 +93,49 @@ public class MainActivity extends AppCompatActivity {
         setupListeners();
         showCurrentContact();
     }
+    private void showAvatarOptionsDialog() {
+        String[] options = {"Prendre une photo", "Choisir une icône"};
+
+        new AlertDialog.Builder(this)
+                .setTitle("Image du contact")
+                .setItems(options, (dialog, which) -> {
+                    if (which == 0) {
+                        openCamera();
+                    } else if (which == 1) {
+                        showIconChooser();
+                    }
+                })
+                .show();
+    }
+
+    private void showIconChooser() {
+        String[] labels = {
+                "Icône 1",
+                "Icône 2",
+                "Icône 3",
+                "Icône 4",
+                "Icône 5",
+                "Icône 6",
+                "Icône 7"
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle("Choisir une icône")
+                .setItems(labels, (dialog, which) -> {
+                    if (which < 0 || which >= iconRes.length) return;
+
+                    Contact c = addressBook.getCurrent();
+                    if (c == null) return;
+
+                                        String tag = "icon:" + iconNames[which];
+                    c.setPhotoPath(tag);
+                    dbHelper.updateContact(c);
+
+                    imageAvatar.setImageResource(iconRes[which]);
+                })
+                .show();
+    }
+
     private void updateCurrentFromFields() {
         Contact c = addressBook.getCurrent();
         if (c == null) return;
