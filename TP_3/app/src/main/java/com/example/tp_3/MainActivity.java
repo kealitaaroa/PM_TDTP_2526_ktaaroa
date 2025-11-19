@@ -136,6 +136,26 @@ public class MainActivity extends AppCompatActivity {
                 .show();
     }
 
+        String path = c.getPhotoPath();
+
+        if (path != null && path.startsWith("icon:")) {
+            String iconName = path.substring("icon:".length());
+            int resId = getResources().getIdentifier(iconName, "drawable", getPackageName());
+            if (resId != 0) {
+                imageAvatar.setImageResource(resId);
+            } else {
+                imageAvatar.setImageResource(R.mipmap.ic_launcher_round);
+            }
+        } else {
+            Bitmap photo = loadPhoto(path);
+            if (photo != null) {
+                imageAvatar.setImageBitmap(photo);
+            } else {
+                imageAvatar.setImageResource(R.mipmap.ic_launcher_round);
+            }
+        }
+    }
+
     private void updateCurrentFromFields() {
         Contact c = addressBook.getCurrent();
         if (c == null) return;
