@@ -42,3 +42,36 @@ public class DBHelper extends SQLiteOpenHelper {
         onCreate(db);
     }
 
+    public long insertContact(Contact c) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("nom", c.getNom());
+        values.put("prenom", c.getPrenom());
+        values.put("telephone", c.getTelephone());
+        values.put("adresse", c.getAdresse());
+        values.put("cp", c.getCp());
+        values.put("email", c.getEmail());
+        values.put("metier", c.getMetier());
+        values.put("situation", c.getSituation());
+        values.put("photoPath", c.getPhotoPath());
+        long id = db.insert(TABLE_CONTACTS, null, values);
+        c.setId((int) id);
+        return id;
+    }
+
+    public void updateContact(Contact c) {
+        if (c.getId() <= 0) return;
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("nom", c.getNom());
+        values.put("prenom", c.getPrenom());
+        values.put("telephone", c.getTelephone());
+        values.put("adresse", c.getAdresse());
+        values.put("cp", c.getCp());
+        values.put("email", c.getEmail());
+        values.put("metier", c.getMetier());
+        values.put("situation", c.getSituation());
+        values.put("photoPath", c.getPhotoPath());
+        db.update(TABLE_CONTACTS, values, "id = ?", new String[]{String.valueOf(c.getId())});
+    }
+
