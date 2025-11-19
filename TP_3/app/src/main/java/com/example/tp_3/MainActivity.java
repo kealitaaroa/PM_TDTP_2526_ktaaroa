@@ -93,3 +93,22 @@ public class MainActivity extends AppCompatActivity {
         setupListeners();
         showCurrentContact();
     }
+    private void updateCurrentFromFields() {
+        Contact c = addressBook.getCurrent();
+        if (c == null) return;
+
+        c.setNom(nomField.getText().toString());
+        c.setPrenom(prenomField.getText().toString());
+        c.setTelephone(telephoneField.getText().toString());
+        c.setAdresse(adresseField.getText().toString());
+        c.setCp(cpField.getText().toString());
+        c.setEmail(emailField.getText().toString());
+        c.setMetier(metierField.getText().toString());
+        c.setSituation(situationField.getText().toString());
+
+        if (c.getId() <= 0) {
+            dbHelper.insertContact(c);
+        } else {
+            dbHelper.updateContact(c);
+        }
+    }
