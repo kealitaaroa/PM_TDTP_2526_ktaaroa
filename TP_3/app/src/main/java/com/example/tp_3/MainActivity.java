@@ -175,3 +175,23 @@ public class MainActivity extends AppCompatActivity {
             dbHelper.updateContact(c);
         }
     }
+    
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.menu_main, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+        if (item.getItemId() == R.id.action_prefill) {
+            dbHelper.insertSampleContacts();
+            ArrayList<Contact> contacts = dbHelper.getAllContacts();
+            addressBook.setContacts(contacts);
+            showCurrentContact();
+            Toast.makeText(this, "Base préremplie", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+}
