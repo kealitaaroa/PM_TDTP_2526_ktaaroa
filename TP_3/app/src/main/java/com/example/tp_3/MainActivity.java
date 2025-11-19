@@ -93,6 +93,96 @@ public class MainActivity extends AppCompatActivity {
         setupListeners();
         showCurrentContact();
     }
+
+    private void bindViews() {
+        rootLayout = findViewById(R.id.rootLayout);
+        scrollView = findViewById(R.id.scrollView);
+        imageAvatar = findViewById(R.id.imageAvatar);
+
+        numField = findViewById(R.id.numField);
+        nomField = findViewById(R.id.nomField);
+        prenomField = findViewById(R.id.prenomField);
+        telephoneField = findViewById(R.id.telephoneField);
+        adresseField = findViewById(R.id.adresseField);
+        cpField = findViewById(R.id.cpField);
+        emailField = findViewById(R.id.emailField);
+        metierField = findViewById(R.id.metierField);
+        situationField = findViewById(R.id.situationField);
+    }
+
+    private void setupGestureDetector() {
+        contactGestureDetector = new GestureDetector(this,
+                new GestureDetector.SimpleOnGestureListener() {
+                    @Override
+                    public boolean onFling(MotionEvent e1, MotionEvent e2,
+                                           float velocityX, float velocityY) {
+                        if (e1 == null || e2 == null) return false;
+                        float diffX = e2.getX() - e1.getX();
+                        float diffY = e2.getY() - e1.getY();
+
+                        if (Math.abs(diffX) > Math.abs(diffY)
+                                && Math.abs(diffX) > SWIPE_THRESHOLD
+                                && Math.abs(velocityX) > SWIPE_VELOCITY_THRESHOLD) {
+
+                            if (diffX < 0) {
+                                nextContact();
+                            } else {
+                                previousContact();
+                            }
+                            return true;
+                        }
+                        return false;
+                    }
+                });
+
+        scrollView.setOnTouchListener((v, event) -> {
+            contactGestureDetector.onTouchEvent(event);
+            return false;
+        });
+    }
+
+    private void setupListeners() {
+
+        Button btnAdd = findViewById(R.id.btnAdd);
+        Button btnUpdate = findViewById(R.id.btnUpdate);
+        Button btnDelete = findViewById(R.id.btnDelete);
+
+        btnAdd.setOnClickListener(v -> {
+            updateCurrentFromFields();
+            Contact c = addressBook.createEmptyContact();
+            dbHelper.insertContact(c);
+            showCurrentContact();
+        });
+
+        btnUpdate.setOnClickListener(v -> {
+            updateCurrentFromFields();
+            Toast.makeText(this, "Fiche mise à jour", Toast.LENGTH_SHORT).show();
+        });
+
+        btnDelete.setOnClickListener(v -> {
+            Contact current = addressBook.getCurrent();
+            if (current == null) return;
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Supprimer")
+                    .setMessage("Supprimer ce contact ?")
+                    .setPositiveButton("Oui", (d, which) -> {
+                        dbHelper.deleteContact(current);
+                        addressBook.deleteCurrent();
+                        if (addressBook.getCurrent() == null) {
+                            Contact c2 = addressBook.createEmptyContact();
+                            dbHelper.insertContact(c2);
+                        }
+                        showCurrentContact();
+                    })
+                    .setNegativeButton("Non", null)
+                    .show();
+        });
+
+                imageAvatar.setOnClickListener(v -> showAvatarOptionsDialog());
+    }
+
+    
     private void showAvatarOptionsDialog() {
         String[] options = {"Prendre une photo", "Choisir une icône"};
 
@@ -213,6 +303,33 @@ public class MainActivity extends AppCompatActivity {
     }
 
     
+    private void nextContact() {
+        updateCurrentFromFields();
+        addressBook.next();
+        showCurrentContact();
+    }
+
+    private void previousContact() {
+        updateCurrentFromFields();
+        addressBook.previous();
+        showCurrentContact();
+    }
+
+    
+    private void showCurrentContact() {
+        Contact c = addressBook.getCurrent();
+        if (c == null) return;
+
+        numField.setText(String.valueOf(c.getId()));
+        nomField.setText(c.getNom());
+        prenomField.setText(c.getPrenom());
+        telephoneField.setText(c.getTelephone());
+        adresseField.setText(c.getAdresse());
+        cpField.setText(c.getCp());
+        emailField.setText(c.getEmail());
+        metierField.setText(c.getMetier());
+        situationField.setText(c.getSituation());
+
         String path = c.getPhotoPath();
 
         if (path != null && path.startsWith("icon:")) {
@@ -252,6 +369,21 @@ public class MainActivity extends AppCompatActivity {
             dbHelper.updateContact(c);
         }
     }
+
+    
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        updateCurrentFromFields();
+        outState.putInt(STATE_INDEX, addressBook.getCurrentIndex());
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        updateCurrentFromFields();
+    }
+
     
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
