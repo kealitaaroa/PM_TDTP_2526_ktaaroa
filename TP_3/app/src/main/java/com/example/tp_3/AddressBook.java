@@ -25,6 +25,11 @@ public class AddressBook {
         return getCurrent();
     }
 
+    public Contact createEmptyContact() {
+        Contact c = new Contact(0);
+        contacts.add(c);
+        currentIndex = contacts.size() - 1;
+        return c;
     }
 
     public void addContact(Contact c) {
