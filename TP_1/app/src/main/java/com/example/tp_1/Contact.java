@@ -1,49 +1,92 @@
 package com.example.tp_1;
 
-public class Contact {
-    private int id;
-    private String nom, prenom, telephone, adresse, codePostal, email, metier, situation;
-    private int image;
+import java.io.Serializable;
+
+public class Contact implements Serializable {
+
+    private int id;              
+    private String nom;
+    private String prenom;
+    private String telephone;
+    private String adresse;
+    private String cp;
+    private String email;
+    private String metier;
+    private String situation;
+    private int avatarResId;     
+
+    public Contact(int id) {
+        this.id = id;
+    }
 
     public Contact(int id, String nom, String prenom, String telephone, String adresse,
-                   String codePostal, String email, String metier, String situation, int image){
+                   String cp, String email, String metier, String situation, int avatarResId) {
         this.id = id;
         this.nom = nom;
         this.prenom = prenom;
         this.telephone = telephone;
         this.adresse = adresse;
-        this.codePostal = codePostal;
+        this.cp = cp;
         this.email = email;
         this.metier = metier;
         this.situation = situation;
-        this.image = image;
+        this.avatarResId = avatarResId;
     }
 
-    public int getId() {return id;}
-    public String getNom() {return nom;}
-    public String getPrenom() {return prenom;}
-    public String getTelephone() {return telephone;}
-    public String getAdresse() {return adresse;}
-    public String getCodePostal() {return codePostal;}
-    public String getEmail() {return email;}
-    public String getMetier() {return metier;}
-    public String getSituation() {return situation;}
-    public int getImage() {return image;}
+    
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
 
-    public void setNom(String nom) {this.nom = nom;}
-    public void setPrenom(String prenom) {this.prenom = prenom;}
-    public void setTelephone(String telephone){this.telephone = telephone;}
-    public void setAdresse(String adresse) {this.adresse = adresse;}
-    public void setCodePostal(String codePostal) {this.codePostal = codePostal;}
-    public void setEmail(String email) {this.email = email;}
-    public void setMetier(String metier) {this.metier = metier;}
-    public void setSituation(String situation) {this.situation = situation;}
-    public void setImage(int image) {this.image = image;}
+    public String getNom() { return nom; }
+    public void setNom(String nom) { this.nom = nom; }
 
-    @Override
-    public String toString(){
-        return id + ";" + nom + ";" + prenom + ";" + telephone + ";" + adresse + ";" + codePostal +
-                ";" + email + ";" + metier + ";" + situation + ";" + image;
+    public String getPrenom() { return prenom; }
+    public void setPrenom(String prenom) { this.prenom = prenom; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getAdresse() { return adresse; }
+    public void setAdresse(String adresse) { this.adresse = adresse; }
+
+    public String getCp() { return cp; }
+    public void setCp(String cp) { this.cp = cp; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getMetier() { return metier; }
+    public void setMetier(String metier) { this.metier = metier; }
+
+    public String getSituation() { return situation; }
+    public void setSituation(String situation) { this.situation = situation; }
+
+    public int getAvatarResId() { return avatarResId; }
+    public void setAvatarResId(int avatarResId) { this.avatarResId = avatarResId; }
+
+    
+    public String toLine() {
+        return id + ";" +
+                safe(nom) + ";" +
+                safe(prenom) + ";" +
+                safe(telephone) + ";" +
+                safe(adresse) + ";" +
+                safe(cp) + ";" +
+                safe(email) + ";" +
+                safe(metier) + ";" +
+                safe(situation) + ";" +
+                avatarResId;
     }
 
+    public static Contact fromLine(String line) {
+        String[] p = line.split(";", -1);
+        if (p.length < 10) return null;
+        int id = Integer.parseInt(p[0]);
+        int avatar = Integer.parseInt(p[9]);
+        return new Contact(id, p[1], p[2], p[3], p[4], p[5], p[6], p[7], p[8], avatar);
+    }
+
+    private String safe(String s) {
+        return s == null ? "" : s;
+    }
 }
