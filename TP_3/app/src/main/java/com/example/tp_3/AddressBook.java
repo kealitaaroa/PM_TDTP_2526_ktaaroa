@@ -56,6 +56,21 @@ public class AddressBook {
         return currentIndex;
     }
 
+    public void setContacts(ArrayList<Contact> list) {
+        contacts.clear();
+        if (list != null) contacts.addAll(list);
+
+        nextId = 1;
+        for (Contact c : contacts) {
+            if (c.getId() >= nextId) nextId = c.getId() + 1;
+        }
+        if (contacts.isEmpty()) {
+            currentIndex = -1;
+        } else if (currentIndex < 0 || currentIndex >= contacts.size()) {
+            currentIndex = 0;
+        }
+    }
+
     public void setCurrentIndex(int index) {
         if (contacts.isEmpty()) {
             currentIndex = -1;
