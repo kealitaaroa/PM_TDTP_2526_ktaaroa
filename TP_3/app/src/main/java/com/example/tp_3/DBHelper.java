@@ -75,3 +75,34 @@ public class DBHelper extends SQLiteOpenHelper {
         db.update(TABLE_CONTACTS, values, "id = ?", new String[]{String.valueOf(c.getId())});
     }
 
+    public void deleteContact(Contact c) {
+        if (c.getId() <= 0) return;
+        SQLiteDatabase db = getWritableDatabase();
+        db.delete(TABLE_CONTACTS, "id = ?", new String[]{String.valueOf(c.getId())});
+    }
+
+    public ArrayList<Contact> getAllContacts() {
+        ArrayList<Contact> list = new ArrayList<>();
+        SQLiteDatabase db = getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT * FROM " + TABLE_CONTACTS + " ORDER BY id", null);
+        if (cursor.moveToFirst()) {
+            do {
+                int id = cursor.getInt(cursor.getColumnIndexOrThrow("id"));
+                String nom = cursor.getString(cursor.getColumnIndexOrThrow("nom"));
+                String prenom = cursor.getString(cursor.getColumnIndexOrThrow("prenom"));
+                String telephone = cursor.getString(cursor.getColumnIndexOrThrow("telephone"));
+                String adresse = cursor.getString(cursor.getColumnIndexOrThrow("adresse"));
+                String cp = cursor.getString(cursor.getColumnIndexOrThrow("cp"));
+                String email = cursor.getString(cursor.getColumnIndexOrThrow("email"));
+                String metier = cursor.getString(cursor.getColumnIndexOrThrow("metier"));
+                String situation = cursor.getString(cursor.getColumnIndexOrThrow("situation"));
+                String photoPath = cursor.getString(cursor.getColumnIndexOrThrow("photoPath"));
+
+                Contact c = new Contact(id, nom, prenom, telephone, adresse, cp, email, metier, situation, photoPath);
+                list.add(c);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        return list;
+    }
+
