@@ -1,29 +1,27 @@
 package com.example.tp_1;
 
-import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.Toast;
+import android.widget.LinearLayout;
 
-import java.util.ArrayList;
+import androidx.activity.EdgeToEdge;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 
 public class MainActivity extends AppCompatActivity {
 
-    private EditText numField, nomField, prenomField, telephoneField,
-            adresseField, cpField, emailField, metierField, situationField;
-    private ImageView imageAvatar;
+    private Carnet carnet;
+    private ImageView imageContact;
+    private EditText nomField, prenomField, telephoneField, adresseField, cpField, emailField, metierField, situationField;
+    private LinearLayout layoutChampsSup;
+    private Button btnPrevImage, btnNextImage;
 
-    private AddressBook addressBook = new AddressBook();
-    private int currentAvatarResId;
-    private int avatarIndex = 0;   
-
-    
-    private int[] avatars = {
+    // Images disponibles (en ressources)
+    private final int[] imagesDisponibles = {
             R.drawable.client1,
             R.drawable.client2,
             R.drawable.client3,
@@ -33,36 +31,26 @@ public class MainActivity extends AppCompatActivity {
             R.drawable.client7
     };
 
-    private static final String STATE_CONTACTS = "STATE_CONTACTS";
-    private static final String STATE_INDEX = "STATE_INDEX";
+    private int currentImageIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
-        bindViews();
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+        });
 
-        if (savedInstanceState != null) {
-            ArrayList<Contact> saved = (ArrayList<Contact>) savedInstanceState.getSerializable(STATE_CONTACTS);
-            int index = savedInstanceState.getInt(STATE_INDEX, -1);
-            addressBook.setContacts(saved);
-            addressBook.setCurrentIndex(index);
-        } else {
-            addressBook.load(this);
-        }
+        // --- Initialisation du carnet ---
+        String chemin = getFilesDir() + "/contacts.txt";
+        carnet = new Carnet(chemin);
+        if (carnet.courant() == null) carnet.nouveauxContact();
 
-        if (addressBook.getCurrent() == null) {
-            Contact c = addressBook.createEmptyContact();
-            c.setAvatarResId(avatars[0]);
-        }
-
-        showCurrentContact();
-        setupListeners();
-    }
-
-    private void bindViews() {
-        numField = findViewById(R.id.numField);
+        imageContact = findViewById(R.id.image);
         nomField = findViewById(R.id.nomField);
         prenomField = findViewById(R.id.prenomField);
         telephoneField = findViewById(R.id.telephoneField);
@@ -71,141 +59,104 @@ public class MainActivity extends AppCompatActivity {
         emailField = findViewById(R.id.emailField);
         metierField = findViewById(R.id.metierField);
         situationField = findViewById(R.id.situationField);
-        imageAvatar = findViewById(R.id.imageAvatar);
+        layoutChampsSup = findViewById(R.id.layoutChampsSup);
+
+        btnPrevImage = findViewById(R.id.btnPrevImage);
+        btnNextImage = findViewById(R.id.btnNextImage);
+
+        afficherContact();
+
+        btnPrevImage.setOnClickListener(v -> imagePrecedente());
+        btnNextImage.setOnClickListener(v -> imageSuivante());
+
+        Button btnAjouter = findViewById(R.id.btnAjouter);
+        Button btnModifier = findViewById(R.id.btnModifier);
+        Button btnSupprimer = findViewById(R.id.btnSupprimer);
+
+        btnAjouter.setOnClickListener(v -> {
+            carnet.nouveauxContact();
+            afficherContact();
+        });
+
+        btnModifier.setOnClickListener(v -> {
+            Contact c = carnet.courant();
+            if (c != null) {
+                // Met à jour le contact courant avec les valeurs des champs
+                c.setNom(nomField.getText().toString());
+                c.setPrenom(prenomField.getText().toString());
+                c.setTelephone(telephoneField.getText().toString());
+                c.setAdresse(adresseField.getText().toString());
+                c.setCodePostal(cpField.getText().toString());
+                c.setEmail(emailField.getText().toString());
+                c.setMetier(metierField.getText().toString());
+                c.setSituation(situationField.getText().toString());
+                c.setImage(imagesDisponibles[currentImageIndex]);
+
+                carnet.modifier(c);
+                afficherContact();
+            }
+        });
+
+        btnSupprimer.setOnClickListener(v -> {
+            carnet.supprimerContact();
+            afficherContact();
+        });
     }
 
-    private void setupListeners() {
 
-        Button btnAvatarPrev = findViewById(R.id.btnAvatarPrev);
-        Button btnAvatarNext = findViewById(R.id.btnAvatarNext);
-        Button btnPrev = findViewById(R.id.btnPrev);
-        Button btnNext = findViewById(R.id.btnNext);
-        Button btnAdd = findViewById(R.id.btnAdd);
-        Button btnUpdate = findViewById(R.id.btnUpdate);
-        Button btnDelete = findViewById(R.id.btnDelete);
-
-        
-        btnAvatarPrev.setOnClickListener(v -> {
-            avatarIndex = (avatarIndex - 1 + avatars.length) % avatars.length;
-            currentAvatarResId = avatars[avatarIndex];
-            imageAvatar.setImageResource(currentAvatarResId);
-
-            Contact c = addressBook.getCurrent();
-            if (c != null) c.setAvatarResId(currentAvatarResId);
-        });
-
-        btnAvatarNext.setOnClickListener(v -> {
-            avatarIndex = (avatarIndex + 1) % avatars.length;
-            currentAvatarResId = avatars[avatarIndex];
-            imageAvatar.setImageResource(currentAvatarResId);
-
-            Contact c = addressBook.getCurrent();
-            if (c != null) c.setAvatarResId(currentAvatarResId);
-        });
-
-        
-        btnPrev.setOnClickListener(v -> {
-            updateCurrentFromFields();
-            addressBook.previous();
-            showCurrentContact();
-        });
-
-        btnNext.setOnClickListener(v -> {
-            updateCurrentFromFields();
-            addressBook.next();
-            showCurrentContact();
-        });
-
-        
-        btnAdd.setOnClickListener(v -> {
-            updateCurrentFromFields();
-            Contact c = addressBook.createEmptyContact();
-            c.setAvatarResId(avatars[0]);
-            showCurrentContact();
-        });
-
-        
-        btnUpdate.setOnClickListener(v -> {
-            updateCurrentFromFields();
-            Toast.makeText(this, "Fiche modifiée (changements sauvegardés en quittant)", Toast.LENGTH_SHORT).show();
-        });
-
-        
-        btnDelete.setOnClickListener(v -> {
-            new AlertDialog.Builder(this)
-                    .setTitle("Supprimer")
-                    .setMessage("Supprimer ce contact ?")
-                    .setPositiveButton("Oui", (d, which) -> {
-                        addressBook.deleteCurrent();
-                        if (addressBook.getCurrent() == null) {
-                            Contact c = addressBook.createEmptyContact();
-                            c.setAvatarResId(avatars[0]);
-                        }
-                        showCurrentContact();
-                    })
-                    .setNegativeButton("Non", null)
-                    .show();
-        });
-
-        
-        
-    }
-
-    private void showCurrentContact() {
-        Contact c = addressBook.getCurrent();
+    // --- Affichage du contact courant ---
+    private void afficherContact() {
+        Contact c = carnet.courant();
         if (c == null) return;
 
-        numField.setText(String.valueOf(c.getId()));
         nomField.setText(c.getNom());
         prenomField.setText(c.getPrenom());
         telephoneField.setText(c.getTelephone());
         adresseField.setText(c.getAdresse());
-        cpField.setText(c.getCp());
+        cpField.setText(c.getCodePostal());
         emailField.setText(c.getEmail());
         metierField.setText(c.getMetier());
         situationField.setText(c.getSituation());
 
-        currentAvatarResId = (c.getAvatarResId() == 0) ? avatars[0] : c.getAvatarResId();
-
-        
-        avatarIndex = 0;
-        for (int i = 0; i < avatars.length; i++) {
-            if (avatars[i] == currentAvatarResId) {
-                avatarIndex = i;
+        for (int i = 0; i < imagesDisponibles.length; i++) {
+            if (imagesDisponibles[i] == c.getImage()) {
+                currentImageIndex = i;
                 break;
             }
         }
 
-        imageAvatar.setImageResource(currentAvatarResId);
+        afficherImage(c.getImage());
     }
 
-    private void updateCurrentFromFields() {
-        Contact c = addressBook.getCurrent();
-        if (c == null) return;
-
-        c.setNom(nomField.getText().toString());
-        c.setPrenom(prenomField.getText().toString());
-        c.setTelephone(telephoneField.getText().toString());
-        c.setAdresse(adresseField.getText().toString());
-        c.setCp(cpField.getText().toString());
-        c.setEmail(emailField.getText().toString());
-        c.setMetier(metierField.getText().toString());
-        c.setSituation(situationField.getText().toString());
-        c.setAvatarResId(currentAvatarResId);
+    // --- Gestion des images ---
+    private void afficherImage(int resId) {
+        if (resId != 0) {
+            imageContact.setImageResource(resId);
+        }
     }
 
-    @Override
-    protected void onSaveInstanceState(@NonNull Bundle outState) {
-        super.onSaveInstanceState(outState);
-        updateCurrentFromFields();
-        outState.putSerializable(STATE_CONTACTS, addressBook.getContacts());
-        outState.putInt(STATE_INDEX, addressBook.getCurrentIndex());
+    private void imagePrecedente() {
+        currentImageIndex = (currentImageIndex - 1 + imagesDisponibles.length) % imagesDisponibles.length;
+        Contact c = carnet.courant();
+        if (c != null) {
+            c.setImage(imagesDisponibles[currentImageIndex]);
+            afficherImage(c.getImage());
+        }
     }
 
-    @Override
-    protected void onPause() {
-        super.onPause();
-        updateCurrentFromFields();
-        addressBook.save(this);   
+    private void imageSuivante() {
+        currentImageIndex = (currentImageIndex + 1) % imagesDisponibles.length;
+        Contact c = carnet.courant();
+        if (c != null) {
+            c.setImage(imagesDisponibles[currentImageIndex]);
+            afficherImage(c.getImage());
+        }
+    }
+
+    private void ajouterChamp(String label, String valeur) {
+        EditText champ = new EditText(this);
+        champ.setText(label + " : " + valeur);
+        champ.setEnabled(false);
+        layoutChampsSup.addView(champ);
     }
 }
